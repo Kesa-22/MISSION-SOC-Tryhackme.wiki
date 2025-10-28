@@ -1,0 +1,54 @@
+Welcome to the MISSION-SOC-Tryhackme wiki!
+
+*DAY 1:*
+tryhackme room - https://tryhackme.com/room/windowsloggingforsoc
+
+*TOPICS COVERED:*
+a) What is logged:
+b) Security Log: Authentication
+c) Security Log: User Management
+d) Sysmon: Process Monitoring
+e) Sysmon: Files and Network
+f) Powershell: Logging Commands
+
+*LEARNINGS:*
+i) Logs stored in a binary format inside the C:\Windows\System32\Winevt\Logs
+
+<img width="831" height="423" alt="image" src="https://github.com/user-attachments/assets/b844d29a-984b-48a5-9ac7-da507c2c1d6c" />
+
+Note: Image shows the logs in the respective directory
+
+ii) EVENTVIEWER: To view type "win + R" and eventvwr and EVTX files are log files.
+
+iii) Event ID: (security logs) 
+* 4624-Successful logon
+* 4625-Failed logon
+* 4656-File changes
+* 4657-Registry Changes
+* 4688-Process creation
+* 4720-User account was created
+* 4722-User account enabled
+* 4723-User account changed their pwd
+* 4724-User's pwd was reset
+* 4725-User account disabled
+* 4726-User account deleted
+* 4732-A user was added to security group
+* 4733-A user was removed from security group
+* 4738-User account changed
+
+iv) SYSMON:
+Sysmon is a free tool from MS Sysinternals.
+Syslogs found in EventViewer "_Applications & Services -> Microsoft -> Windows -> Sysmon -> Operational_"
+
+SYSMON EventID:
+* 1-Process creation (Replaces 4688)
+* 3-Network Connection
+* 11-File Create (4656)
+* 13-Registry Value Set (4657)
+* 22-DNS Query
+
+v) POWERSHELL LOGS:
+Path-_C:\Users\<USER>\AppData\Roaming\Microsoft\PowerShell\PSReadline\ConsoleHost_history.txt_
+
+Note: The powershell logs(history of powershell commands) will not be stored in sysmon
+
